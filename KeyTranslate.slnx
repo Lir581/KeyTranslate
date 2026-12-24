@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/KeyTranslate.Core/KeyTranslate.Core.csproj" />
+    <Project Path="src/KeyTranslate.Platform.Windows/KeyTranslate.Platform.Windows.csproj" />
+    <Project Path="src/KeyTranslate.App/KeyTranslate.App.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/KeyTranslate.Core.Tests/KeyTranslate.Core.Tests.csproj" />
+  </Folder>
+</Solution>

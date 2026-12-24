@@ -1,0 +1,131 @@
+name: CI, Release & WinGet
+
+on:
+  push:
+    branches: [ main, v2 ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main, v2 ]
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    name: Build & Unit Tests
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore
+        run: dotnet restore KeyTranslate.slnx
+
+      - name: Build (Release)
+        run: dotnet build KeyTranslate.slnx -c Release --no-restore
+
+      - name: Run automated tests (CI headless)
+        run: dotnet test --project tests/KeyTranslate.Core.Tests/KeyTranslate.Core.Tests.csproj -c Release --no-build -- --filter-not-trait "Category=WindowsDesktop"
+
+  package-and-release:
+    name: Package Installer, Portable ZIP & WinGet Manifests
+    needs: build-and-test
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Publish self-contained single-file executable
+        shell: pwsh
+        run: |
+          $version = $env:GITHUB_REF_NAME.TrimStart('v', 'V')
+          "VERSION=$version" >> $env:GITHUB_ENV
+          dotnet publish src/KeyTranslate.App/KeyTranslate.App.csproj `
+            -c Release -r win-x64 --self-contained true `
+            -p:Version=$version `
+            -p:PublishSingleFile=true `
+            -p:IncludeNativeLibrariesForSelfExtract=true `
+            -p:DebugType=none `
+            -o publish/win-x64
+
+      - name: Build Portable ZIP and Inno Setup Installer
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist, publish/portable | Out-Null
+          Copy-Item publish/win-x64/KeyTranslate.exe publish/portable/
+          Copy-Item LICENSE.md, README.md publish/portable/
+          Compress-Archive -Path publish/portable/* -DestinationPath dist/KeyTranslate-Portable-win-x64.zip -Force
+
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup --no-progress -y
+          }
+          & $iscc "/DAppVersion=$env:VERSION" "/DPublishDir=..\publish\win-x64" "/DOutputDir=..\dist" "packaging\installer.iss"
+          if ($LASTEXITCODE -ne 0) { throw "Inno Setup compilation failed." }
+
+          $hashes = Get-ChildItem dist\KeyTranslate-* | ForEach-Object {
+            $h = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+            "$h  $($_.Name)"
+          }
+          Set-Content -Path dist\SHA256SUMS.txt -Value $hashes -Encoding UTF8
+
+      - name: Generate and validate WinGet manifests
+        shell: pwsh
+        run: |
+          pwsh -NoProfile -File packaging/winget/generate-manifests.ps1 `
+            -Version $env:VERSION `
+            -InstallerPath "dist\KeyTranslate-Setup-win-x64.exe" `
+            -OutputRoot "dist\winget" `
+            -Repository $env:GITHUB_REPOSITORY
+
+          $winget = Get-Command winget -ErrorAction SilentlyContinue
+          if ($winget) {
+            winget validate --manifest "dist\winget\manifests\l\Lir581\KeyTranslate\$env:VERSION"
+          }
+
+      - name: Upload WinGet manifests artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: winget-manifests-${{ env.VERSION }}
+          path: dist/winget/manifests/
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/KeyTranslate-Setup-win-x64.exe
+            dist/KeyTranslate-Portable-win-x64.zip
+            dist/SHA256SUMS.txt
+          generate_release_notes: true
+
+  winget-publish:
+    name: Submit Update to microsoft/winget-pkgs
+    needs: package-and-release
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: windows-latest
+    steps:
+      - name: Check WINGET_TOKEN availability
+        id: check
+        shell: pwsh
+        env:
+          TOKEN: ${{ secrets.WINGET_TOKEN }}
+        run: |
+          $has = -not [string]::IsNullOrWhiteSpace($env:TOKEN)
+          "enabled=$($has.ToString().ToLowerInvariant())" >> $env:GITHUB_OUTPUT
+
+      - name: Publish update to WinGet Community Repository
+        if: steps.check.outputs.enabled == 'true'
+        uses: vedantmgoyal9/winget-releaser@v2
+        with:
+          identifier: Lir581.KeyTranslate
+          installers-regex: 'KeyTranslate-Setup-win-x64\.exe$'
+          token: ${{ secrets.WINGET_TOKEN }}

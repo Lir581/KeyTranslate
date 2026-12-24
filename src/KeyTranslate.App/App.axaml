@@ -1,0 +1,153 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="KeyTranslate.App.App"
+             RequestedThemeVariant="Default">
+
+    <Application.Resources>
+        <ResourceDictionary>
+            <FontFamily x:Key="KtMonoFont">Cascadia Mono, Consolas, Courier New, monospace</FontFamily>
+
+            <StreamGeometry x:Key="KtIconTranslate">M12.87 15.07L10.33 12.56L10.36 12.53C12.1 10.59 13.34 8.36 14.07 6H17V4H10V2H8V4H1V6H12.17C11.5 7.92 10.44 9.75 9 11.35C8.07 10.32 7.3 9.19 6.69 8H4.69C5.42 9.63 6.42 11.17 7.67 12.56L2.58 17.58L4 19L9 14L12.11 17.11L12.87 15.07ZM18.5 10H16.5L12 22H14L15.12 19H19.87L21 22H23L18.5 10ZM15.88 17L17.5 12.67L19.12 17H15.88Z</StreamGeometry>
+            <StreamGeometry x:Key="KtIconBolt">M11 21H10L11 14H7.5C6.92 14 6.93 13.68 7.12 13.34L7.19 13.22C8.48 10.94 10.42 7.54 13 3H14L13 10H16.5C16.99 10 17.06 10.33 16.97 10.51L16.9 10.66C12.96 17.55 11 21 11 21Z</StreamGeometry>
+            <StreamGeometry x:Key="KtIconShield">M12 1L3 5V11C3 16.55 6.84 21.74 12 23C17.16 21.74 21 16.55 21 11V5L12 1ZM10 17L6 13L7.41 11.59L10 14.17L16.59 7.58L18 9L10 17Z</StreamGeometry>
+            <StreamGeometry x:Key="KtIconKeyboard">M20 5H4C2.9 5 2.01 5.9 2.01 7L2 17C2 18.1 2.9 19 4 19H20C21.1 19 22 18.1 22 17V7C22 5.9 21.1 5 20 5ZM11 8H13V10H11V8ZM11 11H13V13H11V11ZM8 8H10V10H8V8ZM8 11H10V13H8V11ZM7 13H5V11H7V13ZM7 10H5V8H7V10ZM16 17H8V15H16V17ZM16 13H14V11H16V13ZM16 10H14V8H16V10ZM19 13H17V11H19V13ZM19 10H17V8H19V10Z</StreamGeometry>
+            <StreamGeometry x:Key="KtIconCopy">M16 1H4C2.9 1 2 1.9 2 3V17H4V3H16V1ZM19 5H8C6.9 5 6 5.9 6 7V21C6 22.1 6.9 23 8 23H19C20.1 23 21 22.1 21 21V7C21 5.9 20.1 5 19 5ZM19 21H8V7H19V21Z</StreamGeometry>
+
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="KtSurfaceBrush" Color="#FFF8F7" />
+                    <SolidColorBrush x:Key="KtSurfaceLowestBrush" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="KtSurfaceLowBrush" Color="#FFF0EE" />
+                    <SolidColorBrush x:Key="KtSurfaceContainerBrush" Color="#FFE9E6" />
+                    <SolidColorBrush x:Key="KtSurfaceHighBrush" Color="#FFE2DE" />
+                    <SolidColorBrush x:Key="KtOnSurfaceBrush" Color="#271816" />
+                    <SolidColorBrush x:Key="KtOnSurfaceVariantBrush" Color="#5B403D" />
+                    <SolidColorBrush x:Key="KtPrimaryBrush" Color="#93000B" />
+                    <SolidColorBrush x:Key="KtPrimaryHoverBrush" Color="#B91C1C" />
+                    <SolidColorBrush x:Key="KtOnPrimaryBrush" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="KtPrimaryHoverFgBrush" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="KtBrandMarkBgBrush" Color="#93000B" />
+                    <SolidColorBrush x:Key="KtBrandMarkFgBrush" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="KtTertiaryBrush" Color="#00497F" />
+                    <SolidColorBrush x:Key="KtOutlineBrush" Color="#8F6F6C" />
+                    <SolidColorBrush x:Key="KtOutlineVariantBrush" Color="#E4BEB9" />
+                    <SolidColorBrush x:Key="KtErrorBrush" Color="#BA1A1A" />
+                    <SolidColorBrush x:Key="KtStatusReadyBrush" Color="#16A34A" />
+                    <SolidColorBrush x:Key="KtStatusWorkingBrush" Color="#D97706" />
+                    <SolidColorBrush x:Key="KtRecordingBgBrush" Color="#FFE9E6" />
+                </ResourceDictionary>
+
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="KtSurfaceBrush" Color="#1E100E" />
+                    <SolidColorBrush x:Key="KtSurfaceLowestBrush" Color="#180A09" />
+                    <SolidColorBrush x:Key="KtSurfaceLowBrush" Color="#271816" />
+                    <SolidColorBrush x:Key="KtSurfaceContainerBrush" Color="#2C1C1A" />
+                    <SolidColorBrush x:Key="KtSurfaceHighBrush" Color="#372624" />
+                    <SolidColorBrush x:Key="KtOnSurfaceBrush" Color="#F9DCD8" />
+                    <SolidColorBrush x:Key="KtOnSurfaceVariantBrush" Color="#E4BEB9" />
+                    <SolidColorBrush x:Key="KtPrimaryBrush" Color="#FFB4AB" />
+                    <SolidColorBrush x:Key="KtPrimaryHoverBrush" Color="#B91C1C" />
+                    <SolidColorBrush x:Key="KtOnPrimaryBrush" Color="#690005" />
+                    <SolidColorBrush x:Key="KtPrimaryHoverFgBrush" Color="#FFCDC7" />
+                    <SolidColorBrush x:Key="KtBrandMarkBgBrush" Color="#B91C1C" />
+                    <SolidColorBrush x:Key="KtBrandMarkFgBrush" Color="#FFCDC7" />
+                    <SolidColorBrush x:Key="KtTertiaryBrush" Color="#A0CAFF" />
+                    <SolidColorBrush x:Key="KtOutlineBrush" Color="#AB8985" />
+                    <SolidColorBrush x:Key="KtOutlineVariantBrush" Color="#5B403D" />
+                    <SolidColorBrush x:Key="KtErrorBrush" Color="#FFB4AB" />
+                    <SolidColorBrush x:Key="KtStatusReadyBrush" Color="#4ADE80" />
+                    <SolidColorBrush x:Key="KtStatusWorkingBrush" Color="#FBBF24" />
+                    <SolidColorBrush x:Key="KtRecordingBgBrush" Color="#372624" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+
+    <Application.Styles>
+        <Fluent2Theme />
+
+        <Style Selector="TextBlock.field-label">
+            <Setter Property="Foreground" Value="{DynamicResource KtOnSurfaceBrush}" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="Medium" />
+            <Setter Property="Margin" Value="0,0,0,4" />
+        </Style>
+
+        <Style Selector="TextBlock.sub-label">
+            <Setter Property="Foreground" Value="{DynamicResource KtOnSurfaceVariantBrush}" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="Medium" />
+            <Setter Property="Margin" Value="0,0,0,4" />
+        </Style>
+
+        <Style Selector="TextBlock.hint">
+            <Setter Property="Foreground" Value="{DynamicResource KtOnSurfaceVariantBrush}" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+
+        <Style Selector="ComboBox.kt-input, TextBox.kt-input, NumericUpDown.kt-input">
+            <Setter Property="Background" Value="{DynamicResource KtSurfaceLowestBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource KtOnSurfaceBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KtOutlineVariantBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="MinHeight" Value="34" />
+        </Style>
+
+        <Style Selector="TextBox.kt-mono, NumericUpDown.kt-mono">
+            <Setter Property="FontFamily" Value="{StaticResource KtMonoFont}" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+
+        <Style Selector="Button.pill-primary">
+            <Setter Property="Background" Value="{DynamicResource KtPrimaryBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource KtOnPrimaryBrush}" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="CornerRadius" Value="999" />
+            <Setter Property="Padding" Value="20,8" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.pill-primary:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource KtPrimaryHoverBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource KtPrimaryHoverFgBrush}" />
+        </Style>
+
+        <Style Selector="Button.pill-secondary">
+            <Setter Property="Background" Value="{DynamicResource KtSurfaceLowestBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource KtOnSurfaceBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KtOutlineVariantBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="999" />
+            <Setter Property="Padding" Value="16,7" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.pill-secondary:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource KtSurfaceHighBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KtOutlineBrush}" />
+        </Style>
+
+        <Style Selector="Button.chip">
+            <Setter Property="Background" Value="{DynamicResource KtSurfaceLowBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource KtOnSurfaceVariantBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KtOutlineVariantBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="999" />
+            <Setter Property="Padding" Value="10,4" />
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="MinHeight" Value="26" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.chip:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource KtSurfaceHighBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource KtOnSurfaceBrush}" />
+        </Style>
+    </Application.Styles>
+</Application>

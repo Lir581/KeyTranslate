@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>KeyTranslate.Platform.Windows</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\KeyTranslate.Core\KeyTranslate.Core.csproj" />
+    <InternalsVisibleTo Include="KeyTranslate.Core.Tests" />
+  </ItemGroup>
+</Project>
