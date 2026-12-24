@@ -1,0 +1,259 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:KeyTranslate.App.ViewModels"
+        xmlns:tr="using:KeyTranslate.Core.Translation"
+        xmlns:controls="using:KeyTranslate.App.Views.Controls"
+        x:Class="KeyTranslate.App.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="KeyTranslate"
+        Icon="/Assets/KeyTranslate.ico"
+        Width="600" Height="680" MinWidth="540" MinHeight="580"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource KtSurfaceBrush}"
+        Foreground="{DynamicResource KtOnSurfaceBrush}">
+
+    <Window.Styles>
+        <Style Selector="Ellipse.status-dot">
+            <Setter Property="Fill" Value="{DynamicResource KtStatusReadyBrush}" />
+        </Style>
+        <Style Selector="Ellipse.status-dot.working">
+            <Setter Property="Fill" Value="{DynamicResource KtStatusWorkingBrush}" />
+        </Style>
+        <Style Selector="Ellipse.status-dot.error">
+            <Setter Property="Fill" Value="{DynamicResource KtErrorBrush}" />
+        </Style>
+
+        <Style Selector="Ellipse.auto-dot">
+            <Setter Property="Fill" Value="{DynamicResource KtOutlineBrush}" />
+        </Style>
+        <Style Selector="Ellipse.auto-dot.on">
+            <Setter Property="Fill" Value="{DynamicResource KtStatusReadyBrush}" />
+        </Style>
+    </Window.Styles>
+
+    <Grid RowDefinitions="*,Auto">
+        <ScrollViewer Grid.Row="0">
+            <StackPanel Margin="24,20,24,20" Spacing="16">
+
+                <Border BorderBrush="{DynamicResource KtOutlineVariantBrush}" BorderThickness="0,0,0,1" Padding="0,0,0,14">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                            <Border Width="40" Height="40" CornerRadius="10"
+                                    Background="{DynamicResource KtBrandMarkBgBrush}"
+                                    VerticalAlignment="Center">
+                                <PathIcon Data="{StaticResource KtIconTranslate}"
+                                          Width="20" Height="20"
+                                          Foreground="{DynamicResource KtBrandMarkFgBrush}" />
+                            </Border>
+                            <StackPanel VerticalAlignment="Center" Spacing="1">
+                                <TextBlock Text="KeyTranslate" FontSize="20" FontWeight="Bold"
+                                           Foreground="{DynamicResource KtOnSurfaceBrush}" />
+                                <TextBlock Text="{Binding Strings.Subtitle}" FontSize="12"
+                                           Foreground="{DynamicResource KtOnSurfaceVariantBrush}" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                            <Button Classes="chip" Content="{Binding LanguageBadge}"
+                                    Command="{Binding CycleLanguageCommand}"
+                                    ToolTip.Tip="EN / RU / UK" />
+                            <Button Classes="chip" Content="{Binding ThemeBadge}"
+                                    Command="{Binding CycleThemeCommand}" />
+                            <Border CornerRadius="999" Padding="9,4"
+                                    Background="{DynamicResource KtSurfaceLowBrush}"
+                                    BorderBrush="{DynamicResource KtOutlineVariantBrush}"
+                                    BorderThickness="1" VerticalAlignment="Center">
+                                <TextBlock Text="v2.0" FontFamily="{StaticResource KtMonoFont}"
+                                           FontSize="11" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource KtOnSurfaceVariantBrush}" />
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Border BorderBrush="{DynamicResource KtOutlineVariantBrush}" BorderThickness="0,0,0,1" Padding="0,0,0,16">
+                    <StackPanel Spacing="12">
+                        <Grid ColumnDefinitions="*,12,*">
+                            <StackPanel>
+                                <TextBlock Classes="field-label" Text="{Binding Strings.FromLanguage}" />
+                                <ComboBox Classes="kt-input" ItemsSource="{Binding SourceLanguages}"
+                                          SelectedItem="{Binding Source}"
+                                          PlaceholderText="{Binding Strings.ChooseLanguagePlaceholder}"
+                                          HorizontalAlignment="Stretch" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Classes="field-label" Text="{Binding Strings.ToLanguage}" />
+                                <ComboBox Classes="kt-input" ItemsSource="{Binding TargetLanguages}"
+                                          SelectedItem="{Binding Target}"
+                                          PlaceholderText="{Binding Strings.ChooseLanguagePlaceholder}"
+                                          HorizontalAlignment="Stretch" />
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,8,Auto">
+                            <StackPanel>
+                                <TextBlock Classes="field-label" Text="{Binding Strings.TranslationProviderLabel}" />
+                                <ComboBox Classes="kt-input" ItemsSource="{Binding Providers}"
+                                          SelectedItem="{Binding SelectedProvider}"
+                                          HorizontalAlignment="Stretch">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate x:DataType="tr:ProviderPreset">
+                                            <TextBlock Text="{Binding DisplayName}" />
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+                            </StackPanel>
+                            <Button Grid.Column="2" Classes="pill-secondary"
+                                    Command="{Binding TestProviderCommand}"
+                                    VerticalAlignment="Bottom" Height="34">
+                                <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                    <PathIcon Data="{StaticResource KtIconBolt}" Width="14" Height="14"
+                                              Foreground="{DynamicResource KtTertiaryBrush}" />
+                                    <TextBlock Text="{Binding Strings.TestButton}" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                        </Grid>
+
+                        <StackPanel IsVisible="{Binding IsMyMemory}">
+                            <TextBlock Classes="field-label" Text="{Binding Strings.MyMemoryEmailLabel}" />
+                            <TextBox Classes="kt-input" Text="{Binding MyMemoryEmail}"
+                                     PlaceholderText="{Binding Strings.MyMemoryEmailPlaceholder}" />
+                        </StackPanel>
+
+                        <Border IsVisible="{Binding IsAiProvider}"
+                                CornerRadius="10" Padding="12"
+                                Background="{DynamicResource KtSurfaceLowBrush}"
+                                BorderBrush="{DynamicResource KtOutlineVariantBrush}"
+                                BorderThickness="1">
+                            <StackPanel Spacing="10">
+                                <Grid ColumnDefinitions="Auto,*">
+                                    <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                        <PathIcon Data="{StaticResource KtIconShield}" Width="14" Height="14"
+                                                  Foreground="{DynamicResource KtTertiaryBrush}" />
+                                        <TextBlock Text="{Binding Strings.AiCredentialsHeader}"
+                                                   FontSize="12" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource KtOnSurfaceBrush}" />
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="1" Text="{Binding Strings.CredentialManagerBadge}"
+                                               FontSize="11.5" HorizontalAlignment="Right"
+                                               VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                                               Foreground="{DynamicResource KtTertiaryBrush}" />
+                                </Grid>
+
+                                <StackPanel IsVisible="{Binding IsCustomEndpoint}">
+                                    <TextBlock Classes="sub-label" Text="{Binding Strings.EndpointUrlLabel}" />
+                                    <TextBox Classes="kt-input kt-mono" Text="{Binding CustomEndpoint}"
+                                             PlaceholderText="http://localhost:11434/v1/chat/completions" />
+                                </StackPanel>
+
+                                <Grid ColumnDefinitions="*,10,*">
+                                    <StackPanel>
+                                        <TextBlock Classes="sub-label" Text="{Binding Strings.ApiKeyLabel}" />
+                                        <TextBox Classes="kt-input kt-mono" Text="{Binding ApiKey}"
+                                                 PasswordChar="•"
+                                                 PlaceholderText="{Binding Strings.ApiKeyPlaceholder}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Classes="sub-label" Text="{Binding Strings.ModelLabel}" />
+                                        <TextBox Classes="kt-input kt-mono" Text="{Binding AiModel}"
+                                                 PlaceholderText="{Binding ModelPlaceholder}" />
+                                    </StackPanel>
+                                </Grid>
+
+                                <TextBlock Classes="hint" Text="{Binding Strings.FreeKeysHint}" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <Border BorderBrush="{DynamicResource KtOutlineVariantBrush}" BorderThickness="0,0,0,1" Padding="0,0,0,16">
+                    <StackPanel Spacing="12">
+                        <Grid ColumnDefinitions="*,8,*,8,*">
+                            <StackPanel>
+                                <TextBlock Classes="field-label" Text="{Binding Strings.TranslateAndReplaceLabel}" />
+                                <controls:HotkeyBox HotkeyText="{Binding Hotkey}"
+                                                    Strings="{Binding Strings}"
+                                                    Placeholder="{Binding Strings.ClickToRecordPlaceholder}" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Classes="field-label" Text="{Binding Strings.ShowPopupLabel}" />
+                                <controls:HotkeyBox HotkeyText="{Binding PopupHotkey}"
+                                                    Strings="{Binding Strings}"
+                                                    AllowClear="True"
+                                                    Placeholder="{Binding Strings.OptionalHotkeyPlaceholder}" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="4">
+                                <TextBlock Classes="field-label" Text="{Binding Strings.AutoToggleHotkeyLabel}" />
+                                <controls:HotkeyBox HotkeyText="{Binding AutoToggleHotkey}"
+                                                    Strings="{Binding Strings}"
+                                                    Placeholder="{Binding Strings.ClickToRecordPlaceholder}" />
+                            </StackPanel>
+                        </Grid>
+
+                        <TextBlock Classes="hint" Text="{Binding Strings.HotkeysHint}" />
+
+                        <Grid ColumnDefinitions="*,Auto" Margin="0,2,0,0">
+                            <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Strings.AutoDelayLabel}"
+                                           FontSize="12.5" FontWeight="Medium"
+                                           Foreground="{DynamicResource KtOnSurfaceBrush}"
+                                           VerticalAlignment="Center" />
+                                <NumericUpDown Classes="kt-input kt-mono" Value="{Binding DelaySeconds}"
+                                               Minimum="1" Maximum="30" Increment="1" FormatString="0"
+                                               Width="104" />
+                            </StackPanel>
+
+                            <Button Grid.Column="1" Classes="pill-secondary"
+                                    Command="{Binding ToggleAutoCommand}"
+                                    VerticalAlignment="Center">
+                                <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                    <Ellipse Classes="auto-dot" Classes.on="{Binding AutoTranslate}"
+                                             Width="8" Height="8" VerticalAlignment="Center" />
+                                    <TextBlock Text="{Binding AutoButtonText}" FontSize="12.5"
+                                               VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Grid ColumnDefinitions="*,Auto" Margin="0,2,0,0">
+                    <CheckBox Content="{Binding Strings.RunAtStartup}"
+                              IsChecked="{Binding RunAtStartup}"
+                              IsVisible="{Binding StartupSupported}"
+                              FontSize="13"
+                              Foreground="{DynamicResource KtOnSurfaceBrush}"
+                              VerticalAlignment="Center" />
+
+                    <Button Grid.Column="1" Classes="pill-primary"
+                            Content="{Binding Strings.SaveSettings}"
+                            Command="{Binding SaveCommand}"
+                            Height="38" />
+                </Grid>
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <Border Grid.Row="1"
+                Background="{DynamicResource KtSurfaceLowBrush}"
+                BorderBrush="{DynamicResource KtOutlineVariantBrush}"
+                BorderThickness="0,1,0,0"
+                Padding="24,10">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+                <Ellipse Classes="status-dot"
+                         Classes.working="{Binding IsStatusWorking}"
+                         Classes.error="{Binding IsStatusError}"
+                         Width="8" Height="8" VerticalAlignment="Center" Margin="0,0,10,0" />
+                <TextBlock Grid.Column="1" Text="{Binding StatusText}"
+                           FontSize="12" TextWrapping="Wrap"
+                           Foreground="{DynamicResource KtOnSurfaceVariantBrush}"
+                           VerticalAlignment="Center" />
+                <TextBlock Grid.Column="2" Text="Avalonia 12"
+                           FontFamily="{StaticResource KtMonoFont}"
+                           FontSize="11.5" FontWeight="SemiBold"
+                           Foreground="{DynamicResource KtOnSurfaceVariantBrush}"
+                           VerticalAlignment="Center" Margin="12,0,0,0" />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

@@ -1,0 +1,62 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="KeyTranslate.App.Views.ResultWindow"
+        Title="KeyTranslate"
+        Icon="/Assets/KeyTranslate.ico"
+        Width="480" Height="260"
+        CanResize="False"
+        Topmost="True"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource KtSurfaceBrush}"
+        Foreground="{DynamicResource KtOnSurfaceBrush}">
+
+    <Grid RowDefinitions="Auto,*,Auto" Margin="16">
+        <Border Grid.Row="0" BorderBrush="{DynamicResource KtOutlineVariantBrush}"
+                BorderThickness="0,0,0,1" Padding="0,0,0,10">
+            <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                    <Border Width="28" Height="28" CornerRadius="6"
+                            Background="{DynamicResource KtBrandMarkBgBrush}"
+                            VerticalAlignment="Center">
+                        <PathIcon Data="{StaticResource KtIconTranslate}" Width="15" Height="15"
+                                  Foreground="{DynamicResource KtBrandMarkFgBrush}" />
+                    </Border>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="KeyTranslate" FontSize="14.5" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource KtOnSurfaceBrush}" />
+                        <TextBlock x:Name="SubtitleBlock" FontSize="11.5"
+                                   Foreground="{DynamicResource KtOnSurfaceVariantBrush}"
+                                   TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                </StackPanel>
+
+                <Button x:Name="TopCloseButton" Grid.Column="1"
+                        Width="28" Height="28" CornerRadius="999" Padding="0"
+                        Background="Transparent" BorderThickness="0"
+                        HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                        Foreground="{DynamicResource KtOnSurfaceVariantBrush}"
+                        Content="✕" FontSize="13" Cursor="Hand" />
+            </Grid>
+        </Border>
+
+        <TextBox x:Name="TranslationBox"
+                 Grid.Row="1"
+                 Classes="kt-input"
+                 Margin="0,10,0,10"
+                 IsReadOnly="True"
+                 AcceptsReturn="True"
+                 TextWrapping="Wrap"
+                 FontSize="13.5" />
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+            <Button x:Name="CloseButton" Classes="pill-secondary" Content="Close (Esc)" Height="34" />
+            <Button x:Name="CopyButton" Classes="pill-primary" Height="34">
+                <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                    <PathIcon Data="{StaticResource KtIconCopy}" Width="13" Height="13" />
+                    <TextBlock x:Name="CopyLabel" Text="Copy translation" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+        </StackPanel>
+    </Grid>
+</Window>
